@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELIHLE ENVIRO GROUP — Civil Construction &amp; Environmental Rehabilitation, Midrand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600;700;800;900&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c2321;
+    --ink-soft:#2b3330;
+    --ochre:#c97a2b;
+    --ochre-soft:#e0a45f;
+    --sage:#55704a;
+    --sage-soft:#7b9a6c;
+    --stone:#ede7d9;
+    --paper:#faf8f3;
+    --sky:#9fbfc4;
+    --line:rgba(28,35,33,0.12);
+    --line-light:rgba(250,248,243,0.18);
+    --shadow:0 20px 50px -25px rgba(28,35,33,0.35);
+    --display:'Big Shoulders Display', sans-serif;
+    --body:'Work Sans', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    font-family:var(--body);
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img,svg{display:block; max-width:100%;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 32px;}
+  @media (max-width:640px){ .wrap{padding:0 20px;} }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ochre);
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px;
+    background:var(--ochre);
+    display:inline-block;
+  }
+  .eyebrow.on-dark{color:var(--ochre-soft);}
+
+  h1,h2,h3,h4{
+    font-family:var(--display);
+    font-weight:700;
+    letter-spacing:0.01em;
+    line-height:0.98;
+    text-transform:uppercase;
+  }
+
+  .btn{
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    padding:14px 26px;
+    border-radius:2px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    cursor:pointer;
+    border:1px solid transparent;
+    transition:transform 0.25s ease, background 0.25s ease, color 0.25s ease, border-color .25s ease;
+  }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn-primary{ background:var(--ochre); color:var(--paper); }
+  .btn-primary:hover{ background:#b56a20; }
+  .btn-ghost{ border-color:var(--line); color:var(--ink); }
+  .btn-ghost:hover{ border-color:var(--ink); }
+  .btn-ghost.on-dark{ border-color:var(--line-light); color:var(--paper); }
+  .btn-ghost.on-dark:hover{ border-color:var(--paper); }
+
+  /* ---------- NAV ---------- */
+  header.site-nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(28,35,33,0.0);
+    transition:background .35s ease, box-shadow .35s ease, backdrop-filter .35s ease;
+  }
+  header.site-nav.scrolled{
+    background:rgba(28,35,33,0.92);
+    backdrop-filter:blur(10px);
+    box-shadow:0 8px 30px -20px rgba(0,0,0,0.6);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 32px;
+    max-width:1240px; margin:0 auto;
+  }
+  .brand{ display:flex; align-items:center; gap:12px; color:var(--paper); }
+  .brand-mark{ width:34px; height:34px; flex-shrink:0; }
+  .brand-text{ font-family:var(--display); font-size:18px; letter-spacing:0.04em; line-height:1; text-transform:uppercase; }
+  .brand-text b{ display:block; font-size:11px; font-family:var(--mono); letter-spacing:0.18em; color:var(--ochre-soft); font-weight:400; margin-top:3px; text-transform:uppercase;}
+  nav.links{ display:flex; gap:34px; }
+  nav.links a{
+    font-family:var(--mono); font-size:12.5px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--paper); opacity:0.8; position:relative; padding-bottom:4px;
+  }
+  nav.links a::after{
+    content:""; position:absolute; left:0; bottom:0; height:1px; width:0%;
+    background:var(--ochre-soft); transition:width .3s ease;
+  }
+  nav.links a:hover{ opacity:1; }
+  nav.links a:hover::after{ width:100%; }
+  .nav-cta{ display:flex; align-items:center; gap:22px; }
+  .burger{ display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:6px; }
+  .burger span{ width:24px; height:2px; background:var(--paper); display:block; }
+
+  @media (max-width:900px){
+    nav.links{ display:none; }
+    .burger{ display:flex; }
+  }
+
+  .mobile-menu{
+    position:fixed; inset:0; z-index:99; background:var(--ink);
+    display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:28px;
+    padding:40px; transform:translateY(-100%); transition:transform .4s ease;
+  }
+  .mobile-menu.open{ transform:translateY(0); }
+  .mobile-menu a{ font-family:var(--display); font-size:36px; color:var(--paper); text-transform:uppercase; }
+  .mobile-menu .close-btn{ position:absolute; top:26px; right:28px; background:none; border:none; color:var(--paper); font-size:28px; cursor:pointer; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; min-height:100svh;
+    background:var(--ink);
+    color:var(--paper);
+    display:flex; align-items:flex-end;
+    overflow:hidden;
+    padding-top:120px;
+  }
+  .hero-contours{ position:absolute; inset:0; width:100%; height:100%; opacity:0.9; }
+  .hero-contours path{
+    fill:none; stroke-width:1.4;
+    stroke-dasharray:2600;
+    stroke-dashoffset:2600;
+    animation:draw 2.6s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  .hero-gradient{
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(28,35,33,0.15) 0%, rgba(28,35,33,0.55) 55%, rgba(28,35,33,0.96) 100%);
+  }
+  .hero-content{ position:relative; z-index:2; padding:0 32px 90px; width:100%; max-width:1240px; margin:0 auto; }
+  .hero-content .eyebrow{ margin-bottom:22px; }
+  .hero h1{
+    font-size:clamp(46px, 8vw, 108px);
+    max-width:16ch;
+    margin-bottom:26px;
+  }
+  .hero h1 em{ font-style:normal; color:var(--ochre-soft); }
+  .hero p.lede{
+    font-family:var(--body); font-size:clamp(16px,2vw,19px); font-weight:400;
+    max-width:56ch; color:rgba(250,248,243,0.82); margin-bottom:40px;
+  }
+  .hero-ctas{ display:flex; gap:16px; flex-wrap:wrap; margin-bottom:56px; }
+  .hero-facts{
+    display:grid; grid-template-columns:repeat(3,auto); gap:40px;
+    border-top:1px solid var(--line-light); padding-top:24px;
+    max-width:780px;
+  }
+  .hero-facts div{ font-family:var(--mono); font-size:12px; letter-spacing:0.05em; text-transform:uppercase; color:rgba(250,248,243,0.65); }
+  .hero-facts div b{ display:block; font-family:var(--display); font-size:15px; color:var(--paper); text-transform:none; letter-spacing:0.02em; margin-bottom:4px; }
+  @media (max-width:700px){
+    .hero-facts{ grid-template-columns:1fr; gap:16px; }
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ position:relative; }
+  .section-pad{ padding:120px 0; }
+  @media (max-width:700px){ .section-pad{ padding:80px 0; } }
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+
+  .divider{ width:100%; display:block; }
+  .divider path{ vector-effect:non-scaling-stroke; }
+
+  /* ---------- ABOUT ---------- */
+  .about{ background:var(--stone); }
+  .about-grid{ display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+  @media (max-width:860px){ .about-grid{ grid-template-columns:1fr; gap:48px; } }
+  .about h2{ font-size:clamp(34px,5vw,56px); margin:18px 0 24px; max-width:12ch; }
+  .about p{ max-width:52ch; color:var(--ink-soft); font-size:16px; margin-bottom:18px; }
+  .about-name-note{
+    font-family:var(--mono); font-size:13px; color:var(--sage); border-left:2px solid var(--sage);
+    padding-left:16px; margin-top:26px; max-width:46ch; line-height:1.7;
+  }
+  .stat-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); margin-top:12px; }
+  .stat{ background:var(--paper); padding:28px 26px; }
+  .stat .num{ font-family:var(--display); font-size:44px; color:var(--ochre); line-height:1; }
+  .stat .lbl{ font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-soft); margin-top:10px; }
+
+  /* ---------- SERVICES ---------- */
+  .services{ background:var(--paper); }
+  .services-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:56px; flex-wrap:wrap; }
+  .services-head h2{ font-size:clamp(34px,5vw,56px); margin-top:16px; max-width:14ch; }
+  .services-head p{ max-width:44ch; color:var(--ink-soft); font-size:15.5px; }
+  .service-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+  @media (max-width:900px){ .service-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:620px){ .service-grid{ grid-template-columns:1fr; } }
+  .service-card{
+    background:var(--paper); padding:36px 30px; min-height:250px;
+    display:flex; flex-direction:column; gap:18px; justify-content:space-between;
+    transition:background .3s ease;
+  }
+  .service-card:hover{ background:var(--stone); }
+  .service-card .si{ width:38px; height:38px; color:var(--sage); }
+  .service-card h3{ font-size:21px; text-transform:none; letter-spacing:0; font-weight:700; }
+  .service-card p{ font-size:14.5px; color:var(--ink-soft); }
+  .service-card .idx{ font-family:var(--mono); font-size:12px; color:var(--ochre); letter-spacing:0.08em; }
+
+  /* ---------- PROCESS ---------- */
+  .process{ background:var(--ink); color:var(--paper); }
+  .process h2{ font-size:clamp(34px,5vw,56px); margin:16px 0 60px; max-width:16ch; }
+  .steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; }
+  .steps::before{
+    content:""; position:absolute; top:26px; left:0; right:0; height:1px;
+    background:var(--line-light);
+  }
+  @media (max-width:860px){
+    .steps{ grid-template-columns:1fr; gap:44px; }
+    .steps::before{ display:none; }
+  }
+  .step{ position:relative; padding-right:20px; }
+  .step .step-num{
+    font-family:var(--mono); font-size:13px; color:var(--ink);
+    background:var(--ochre-soft); width:52px; height:52px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; margin-bottom:26px; position:relative; z-index:2;
+  }
+  .step h3{ font-size:19px; text-transform:none; font-weight:700; margin-bottom:10px; }
+  .step p{ font-size:14.5px; color:rgba(250,248,243,0.68); max-width:32ch; }
+
+  /* ---------- WHY US ---------- */
+  .why{ background:var(--sage); color:var(--paper); }
+  .why-grid{ display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
+  @media (max-width:860px){ .why-grid{ grid-template-columns:1fr; gap:40px; } }
+  .why h2{ font-size:clamp(32px,5vw,50px); margin:16px 0 20px; }
+  .why > .wrap > .why-grid > div:first-child p{ max-width:46ch; color:rgba(250,248,243,0.9); font-size:16px; }
+  .why-list{ display:flex; flex-direction:column; gap:0; }
+  .why-list li{ display:flex; gap:18px; padding:20px 0; border-top:1px solid rgba(250,248,243,0.25); align-items:flex-start; }
+  .why-list li:last-child{ border-bottom:1px solid rgba(250,248,243,0.25); }
+  .why-list .wi{ width:22px; height:22px; flex-shrink:0; margin-top:2px; }
+  .why-list h4{ text-transform:none; font-size:16.5px; font-weight:700; margin-bottom:4px; }
+  .why-list p{ font-size:14px; color:rgba(250,248,243,0.82); }
+
+  /* ---------- CONTACT ---------- */
+  .contact{ background:var(--stone); }
+  .contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:70px; }
+  @media (max-width:900px){ .contact-grid{ grid-template-columns:1fr; gap:48px; } }
+  .contact h2{ font-size:clamp(34px,5vw,54px); margin:16px 0 22px; max-width:12ch; }
+  .contact p.lede2{ color:var(--ink-soft); max-width:46ch; margin-bottom:34px; font-size:15.5px; }
+  .contact-item{ display:flex; gap:16px; padding:18px 0; border-top:1px solid var(--line); }
+  .contact-item:last-of-type{ border-bottom:1px solid var(--line); }
+  .contact-item .ci{ width:20px; height:20px; margin-top:3px; color:var(--ochre); flex-shrink:0; }
+  .contact-item b{ display:block; font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--sage); margin-bottom:5px; }
+  .contact-item span{ font-size:15px; }
+  .map-graphic{ margin-top:34px; border:1px solid var(--line); background:var(--paper); padding:18px; }
+  .map-graphic svg{ width:100%; height:auto; }
+  .map-cap{ font-family:var(--mono); font-size:11px; color:var(--ink-soft); margin-top:10px; letter-spacing:0.03em; }
+
+  form.qform{ background:var(--paper); border:1px solid var(--line); padding:36px; }
+  form.qform .frow{ margin-bottom:20px; display:flex; flex-direction:column; gap:8px; }
+  form.qform label{ font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.07em; color:var(--ink-soft); }
+  form.qform input, form.qform select, form.qform textarea{
+    font-family:var(--body); font-size:15px; padding:12px 14px; border:1px solid var(--line);
+    background:var(--paper); color:var(--ink); border-radius:1px;
+  }
+  form.qform input:focus, form.qform select:focus, form.qform textarea:focus{
+    outline:2px solid var(--ochre); outline-offset:1px; border-color:var(--ochre);
+  }
+  form.qform textarea{ resize:vertical; min-height:100px; }
+  .two-col{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:480px){ .two-col{ grid-template-columns:1fr; } }
+  .form-note{ font-family:var(--mono); font-size:12px; color:var(--sage); margin-top:16px; display:none; }
+  .form-note.show{ display:block; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ background:var(--ink); color:rgba(250,248,243,0.7); padding:70px 0 30px; }
+  .footer-top{ display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:50px; padding-bottom:50px; border-bottom:1px solid var(--line-light); }
+  @media (max-width:760px){ .footer-top{ grid-template-columns:1fr; gap:36px; } }
+  .footer-brand .brand-text{ color:var(--paper); }
+  .footer-brand p{ margin-top:16px; max-width:36ch; font-size:14px; }
+  footer h5{ font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:0.08em; color:var(--ochre-soft); margin-bottom:16px; }
+  footer ul li{ margin-bottom:10px; font-size:14.5px; }
+  footer ul li a:hover{ color:var(--paper); }
+  .footer-bottom{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; padding-top:26px; font-family:var(--mono); font-size:11.5px; letter-spacing:0.04em; color:rgba(250,248,243,0.45); }
+
+  ::selection{ background:var(--ochre); color:var(--paper); }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{
+    outline:2px solid var(--ochre); outline-offset:2px;
+  }
+</style>
+</head>
+<body>
+
+<header class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <a href="#top" class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="19" stroke="#e0a45f" stroke-width="1.2"/>
+        <path d="M4 24 C12 18, 16 28, 24 20 S 34 14, 37 18" stroke="#7b9a6c" stroke-width="1.4" fill="none"/>
+        <path d="M2 16 C10 12, 18 20, 26 12 S 36 8, 39 12" stroke="#e0a45f" stroke-width="1" fill="none" opacity="0.7"/>
+      </svg>
+      <span class="brand-text">Elihle Enviro<b>Group · Midrand</b></span>
+    </a>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#why">Why Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-ghost on-dark" style="padding:10px 20px;">Get a Quote</a>
+      <button class="burger" id="burgerBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-btn" id="closeMenu" aria-label="Close menu">&times;</button>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#process">Process</a>
+  <a href="#why">Why Us</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<section class="hero" id="top">
+  <svg class="hero-contours" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <path d="M-50 780 C 150 700, 300 830, 480 740 S 800 660, 1000 750 S 1350 700, 1500 760" stroke="#e0a45f" style="animation-delay:0s"/>
+    <path d="M-50 700 C 180 630, 340 760, 520 660 S 820 590, 1020 680 S 1360 630, 1500 690" stroke="#e0a45f" opacity="0.75" style="animation-delay:0.15s"/>
+    <path d="M-50 620 C 200 560, 380 680, 560 590 S 840 520, 1040 610 S 1370 560, 1500 620" stroke="#7b9a6c" opacity="0.8" style="animation-delay:0.3s"/>
+    <path d="M-50 540 C 220 490, 400 600, 580 520 S 860 460, 1060 540 S 1380 490, 1500 550" stroke="#7b9a6c" opacity="0.6" style="animation-delay:0.45s"/>
+    <path d="M-50 460 C 240 420, 420 520, 600 450 S 880 400, 1080 470 S 1390 420, 1500 470" stroke="#9fbfc4" opacity="0.5" style="animation-delay:0.6s"/>
+    <path d="M-50 380 C 260 350, 440 440, 620 380 S 900 340, 1100 400 S 1400 350, 1500 390" stroke="#9fbfc4" opacity="0.35" style="animation-delay:0.75s"/>
+  </svg>
+  <div class="hero-gradient"></div>
+  <div class="hero-content">
+    <p class="eyebrow on-dark">Civil Construction &amp; Environmental Rehabilitation</p>
+    <h1>We shape the ground Gauteng builds on — <em>then give it back greener.</em></h1>
+    <p class="lede">ELIHLE ENVIRO GROUP is a Midrand-based contractor delivering bulk earthworks, roads and stormwater, and land rehabilitation across Gauteng — one integrated crew, from breaking ground to restoring it.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn btn-primary">Request a Site Visit</a>
+      <a href="#services" class="btn btn-ghost on-dark">Our Capabilities</a>
+    </div>
+    <div class="hero-facts">
+      <div><b>Midrand, Gauteng</b>Head office &amp; yard</div>
+      <div><b>Civil + Environmental</b>One contractor, two disciplines</div>
+      <div><b>Gauteng-wide</b>Municipal &amp; private sector</div>
+    </div>
+  </div>
+</section>
+
+<section class="about section-pad" id="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <p class="eyebrow">About the company</p>
+      <h2>Built on the Highveld, built for it.</h2>
+      <p><strong>Elihle</strong> — a Nguni word meaning "good" or "beautiful" — is the standard we hold our ground to. ELIHLE ENVIRO GROUP was formed to close a gap we kept seeing on Gauteng sites: contractors who could move earth, and contractors who could rehabilitate it, rarely being the same team.</p>
+      <p>We work as one outfit across both. Our crews cut and grade a platform, build the road and stormwater that serve it, and then take responsibility for reshaping, revegetating and handing the surrounding land back in a condition our name can stand behind — for municipal infrastructure, mining-adjacent sites, property developments and industrial yards across the province.</p>
+      <p class="about-name-note">"Elihle" is our commitment written into the company name: the site should look better when we leave than a purely transactional job would leave it.</p>
+    </div>
+    <div class="reveal">
+      <div class="stat-grid">
+        <div class="stat"><div class="num">10+</div><div class="lbl">Years combined site experience</div></div>
+        <div class="stat"><div class="num">Gauteng</div><div class="lbl">Province-wide project reach</div></div>
+        <div class="stat"><div class="num">2</div><div class="lbl">Disciplines, one accountable team</div></div>
+        <div class="stat"><div class="num">100%</div><div class="lbl">SHEQ-aligned site delivery</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="divider" viewBox="0 0 1440 60" preserveAspectRatio="none" style="height:60px;">
+  <path d="M0 40 C 240 10, 480 55, 720 30 S 1200 10, 1440 35" fill="none" stroke="#55704a" stroke-width="1" opacity="0.4"/>
+</svg>
+
+<section class="services section-pad" id="services">
+  <div class="wrap">
+    <div class="services-head reveal">
+      <div>
+        <p class="eyebrow">What we do</p>
+        <h2>Six capabilities, one site team.</h2>
+      </div>
+      <p>From the first cut to the last indigenous seedling in the ground — we scope, build and rehabilitate under a single point of accountability.</p>
+    </div>
+    <div class="service-grid reveal">
+
+      <div class="service-card">
+        <div>
+          <span class="idx">01</span>
+          <svg class="si" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 30 L16 30 L20 20 L24 30 L36 30"/><path d="M6 30 L10 12 L30 12 L34 30"/></svg>
+        </div>
+        <div>
+          <h3>Bulk Earthworks &amp; Civil Construction</h3>
+          <p>Bulk excavation, cut-to-fill, platform preparation and site establishment for developments and infrastructure works.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div>
+          <span class="idx">02</span>
+          <svg class="si" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 34 L16 8 L24 24 L30 12 L36 34"/><circle cx="16" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <div>
+          <h3>Roads, Access &amp; Stormwater</h3>
+          <p>Internal roads, access upgrades, culverts, attenuation ponds and stormwater reticulation built to municipal standard.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div>
+          <span class="idx">03</span>
+          <svg class="si" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 34 C 12 34, 8 28, 12 22 C 8 20, 10 12, 18 12 C 20 6, 28 6, 30 12 C 36 12, 36 20, 32 22 C 36 28, 30 34, 24 32"/></svg>
+        </div>
+        <div>
+          <h3>Environmental Rehabilitation</h3>
+          <p>Reshaping, topsoil replacement and revegetation of disturbed land, aligned to approved rehabilitation plans.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div>
+          <span class="idx">04</span>
+          <svg class="si" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 32 L36 32"/><path d="M8 32 L8 24 L14 20 L14 32"/><path d="M18 32 L18 18 L26 14 L26 32"/><path d="M30 32 L30 22 L36 18"/></svg>
+        </div>
+        <div>
+          <h3>Erosion &amp; Slope Protection</h3>
+          <p>Gabions, rip-rap, geotextiles and berms engineered to stabilise slopes and control run-off on active sites.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div>
+          <span class="idx">05</span>
+          <svg class="si" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 6 L20 34 M12 34 L28 34 M20 6 C14 12 14 18 20 20 C 26 18 26 12 20 6 Z"/><path d="M20 20 C 15 24 15 28 20 30 C 25 28 25 24 20 20 Z"/></svg>
+        </div>
+        <div>
+          <h3>Landscaping &amp; Open Space</h3>
+          <p>Indigenous planting, buffer zones and public open space development for developments and municipal precincts.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div>
+          <span class="idx">06</span>
+          <svg class="si" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="6" width="28" height="28" rx="1"/><path d="M6 16 L34 16 M16 16 L16 34"/></svg>
+        </div>
+        <div>
+          <h3>Project &amp; Construction Management</h3>
+          <p>Site supervision, SHEQ compliance, subcontractor coordination and close-out documentation, start to finish.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="process section-pad" id="process">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow on-dark">How a project runs</p>
+      <h2>From survey peg to handed-back land.</h2>
+    </div>
+    <div class="steps reveal">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Assess &amp; Survey</h3>
+        <p>Site walk, topographic survey and environmental screening to understand ground conditions and constraints.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Design &amp; Plan</h3>
+        <p>Earthworks, civil and rehabilitation scopes are sequenced together, with SHEQ and permitting built in.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Build</h3>
+        <p>Bulk earthworks, roads and stormwater are constructed under continuous site supervision and quality checks.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Rehabilitate &amp; Handover</h3>
+        <p>Disturbed areas are reshaped and revegetated, and the site is closed out with full documentation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why section-pad" id="why">
+  <div class="wrap why-grid">
+    <div class="reveal">
+      <p class="eyebrow on-dark" style="color:rgba(250,248,243,0.85);">Why clients choose us</p>
+      <h2>One contractor. No handover gaps.</h2>
+      <p>Splitting earthworks and rehabilitation across two contractors creates gaps — in accountability, in sequencing, in the final look of a site. We remove that gap.</p>
+    </div>
+    <ul class="why-list reveal">
+      <li>
+        <svg class="wi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12 L12 3 L21 12 M5 10 L5 21 L19 21 L19 10"/></svg>
+        <div><h4>Local &amp; responsive</h4><p>Based in Midrand, on site across Gauteng within hours, not days.</p></div>
+      </li>
+      <li>
+        <svg class="wi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21 C7 17 3 13 3 8.5 A5.5 5.5 0 0 1 12 4.5 A5.5 5.5 0 0 1 21 8.5 C21 13 17 17 12 21 Z"/></svg>
+        <div><h4>Civil + environmental in-house</h4><p>Earthworks and rehabilitation planned together from day one, not bolted on at the end.</p></div>
+      </li>
+      <li>
+        <svg class="wi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 L21 7 V12 C21 17 17 20.5 12 22 C7 20.5 3 17 3 12 V7 Z"/></svg>
+        <div><h4>SHEQ-aligned on every site</h4><p>Safety, health, environmental and quality controls applied consistently, not just when audited.</p></div>
+      </li>
+      <li>
+        <svg class="wi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20 L4 12 L10 12 L10 20 M14 20 L14 8 L20 8 L20 20 M2 20 L22 20"/></svg>
+        <div><h4>Accountable to the finished site</h4><p>We stay engaged through rehabilitation and close-out — not just until the concrete is poured.</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="contact section-pad" id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <p class="eyebrow">Get in touch</p>
+      <h2>Tell us about your site.</h2>
+      <p class="lede2">Whether it's bulk earthworks for a new development or rehabilitation of a disturbed site, send us the details and we'll come back with next steps.</p>
+
+      <div class="contact-item">
+        <svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21 C7 17 3 13 3 8.5 A5.5 5.5 0 0 1 12 4.5 A5.5 5.5 0 0 1 21 8.5 C21 13 17 17 12 21 Z"/><circle cx="12" cy="8.5" r="2"/></svg>
+        <div><b>Head Office &amp; Yard</b><span>Midrand, Gauteng, South Africa</span></div>
+      </div>
+      <div class="contact-item">
+        <svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5 H20 V19 H4 Z M4 6 L12 13 L20 6"/></svg>
+        <div><b>Email</b><span>[email protected]</span></div>
+      </div>
+      <div class="contact-item">
+        <svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4 C4 4 6 3 8 5 C9 6 8 7 8.5 8 C9.5 10 11 11.5 13 12.5 C14 13 15 12 16 13 C18 14 17 16 17 16 C17 18 15 20 13 19 C7 17 4 11 3 6 C3 6 4 4 4 4 Z"/></svg>
+        <div><b>Phone</b><span>+27 (0)11 000 0000</span></div>
+      </div>
+      <div class="contact-item">
+        <svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10 H21 M8 3 V7 M16 3 V7"/></svg>
+        <div><b>Office Hours</b><span>Mon – Fri, 07:00 – 17:00 SAST</span></div>
+      </div>
+
+      <div class="map-graphic">
+        <svg viewBox="0 0 400 180">
+          <path d="M0 140 C 60 120, 120 155, 190 130 S 320 110, 400 135" fill="none" stroke="#c97a2b" stroke-width="1" opacity="0.6"/>
+          <path d="M0 110 C 70 95, 130 125, 200 100 S 330 85, 400 105" fill="none" stroke="#c97a2b" stroke-width="1" opacity="0.4"/>
+          <path d="M0 80 C 70 68, 140 92, 210 72 S 330 60, 400 78" fill="none" stroke="#55704a" stroke-width="1" opacity="0.5"/>
+          <path d="M0 50 C 80 42, 150 62, 220 46 S 340 36, 400 50" fill="none" stroke="#55704a" stroke-width="1" opacity="0.35"/>
+          <circle cx="205" cy="90" r="5" fill="#c97a2b"/>
+          <circle cx="205" cy="90" r="10" fill="none" stroke="#c97a2b" stroke-width="1" opacity="0.5"/>
+          <text x="216" y="94" font-family="IBM Plex Mono, monospace" font-size="11" fill="#1c2321">MIDRAND, GAUTENG</text>
+        </svg>
+        <p class="map-cap">Contour reference only — replace with an embedded map for the live site.</p>
+      </div>
+    </div>
+
+    <form class="qform reveal" id="quoteForm">
+      <div class="two-col">
+        <div class="frow">
+          <label for="fname">Full name</label>
+          <input type="text" id="fname" name="fname" required>
+        </div>
+        <div class="frow">
+          <label for="fcompany">Company</label>
+          <input type="text" id="fcompany" name="fcompany">
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="frow">
+          <label for="femail">Email</label>
+          <input type="email" id="femail" name="femail" required>
+        </div>
+        <div class="frow">
+          <label for="fphone">Phone</label>
+          <input type="tel" id="fphone" name="fphone">
+        </div>
+      </div>
+      <div class="frow">
+        <label for="fservice">Service required</label>
+        <select id="fservice" name="fservice">
+          <option>Bulk Earthworks &amp; Civil Construction</option>
+          <option>Roads, Access &amp; Stormwater</option>
+          <option>Environmental Rehabilitation</option>
+          <option>Erosion &amp; Slope Protection</option>
+          <option>Landscaping &amp; Open Space</option>
+          <option>Project &amp; Construction Management</option>
+          <option>Not sure / other</option>
+        </select>
+      </div>
+      <div class="frow">
+        <label for="fmsg">Project details</label>
+        <textarea id="fmsg" name="fmsg" placeholder="Location, site size, timeline..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Send Enquiry</button>
+      <p class="form-note" id="formNote">Thanks — your enquiry has been noted. Connect this form to your email or CRM to receive it live.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="brand-text">Elihle Enviro<b>Group</b></span>
+        <p>Civil construction and environmental rehabilitation, based in Midrand and working across Gauteng.</p>
+      </div>
+      <div>
+        <h5>Site</h5>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#why">Why Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li>Midrand, Gauteng, South Africa</li>
+          <li>[email protected]</li>
+          <li>+27 (0)11 000 0000</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Elihle Enviro Group. All rights reserved.</span>
+      <span>Placeholder contact details — update before publishing.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Nav scroll state
+  const nav = document.getElementById('siteNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Mobile menu
+  const burger = document.getElementById('burgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const closeMenu = document.getElementById('closeMenu');
+  burger.addEventListener('click', () => mobileMenu.classList.add('open'));
+  closeMenu.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){ e.target.classList.add('in-view'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Fake form submit
+  const form = document.getElementById('quoteForm');
+  const note = document.getElementById('formNote');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    note.classList.add('show');
+    form.reset();
+  });
+</script>
+
+</body>
+</html>
